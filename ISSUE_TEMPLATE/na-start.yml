@@ -1,0 +1,21 @@
+name: Zadanie na start
+description: Małe zadanie dla nowej osoby w zespole
+labels: [na-start]
+body:
+  - type: textarea
+    attributes:
+      label: Co trzeba zrobić?
+      description: Jedna rzecz, do zrobienia w jeden wieczór.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Gdzie zacząć?
+      description: Plik albo miejsce na stronie.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Kiedy jest gotowe?
+    validations:
+      required: true

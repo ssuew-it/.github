@@ -1,0 +1,17 @@
+name: Błąd
+description: Coś nie działa tak, jak powinno
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: Co się dzieje?
+      description: Gdzie to widać i co powinno się stać. Bez danych osobowych, bo zgłoszenie jest publiczne.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Jak to powtórzyć?
+      placeholder: "1. Wejdź na...\n2. Kliknij..."
+  - type: input
+    attributes:
+      label: Urządzenie i przeglądarka
