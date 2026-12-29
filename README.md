@@ -10,4 +10,6 @@ GitHub używa szablonów PR i zgłoszeń z tego repozytorium we wszystkich proje
 
 Co kwadrans [strażnik](straznik/straznik.mjs) sprawdza strony z [listy](straznik/strony.json). Gdy strona nie odpowie trzy razy z rzędu, zakłada zgłoszenie z etykietą `awaria`, a gdy wróci, sam je zamyka. Nową stronę dopisz do listy.
 
-GitHub wyłącza zaplanowane zadania po 60 dniach bez zmian w repozytorium. Włączysz je z powrotem w zakładce Actions.
+Przy okazji mierzy czas odpowiedzi. Pomiary leżą na gałęzi `pomiary`, zawsze jako jeden commit - nie scalaj jej i nie usuwaj. Po każdym obiegu strażnik budzi D.E.C.K., który wysyła powiadomienia o awariach na telefon.
+
+Nakręca go [zegar](.github/workflows/zegar.yml): co 15 minut uruchamia strażnika i samego siebie. Gdyby stanął: Actions, Zegar strażnika, Run workflow.
