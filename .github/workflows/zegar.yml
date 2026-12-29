@@ -1,0 +1,38 @@
+name: Zegar strażnika
+
+# Harmonogram GitHuba potrafi milczeć godzinami. Ten zegar czeka na liczniku
+# środowiska „zegar” (15 minut, bez zajmowania maszyny), uruchamia strażnika
+# i nakręca się od nowa. Długość przerwy: Settings, Environments, zegar.
+#
+# Gdy łańcuch się przerwie: Actions, Zegar strażnika, Run workflow.
+on:
+  workflow_dispatch:
+  # Podnosi łańcuch, gdyby pękł. Drugi zegar nie powstanie: nowy zastępuje stary.
+  schedule:
+    - cron: '41 */2 * * *'
+
+permissions:
+  actions: write
+
+concurrency:
+  group: zegar
+  cancel-in-progress: true
+
+jobs:
+  tik:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: zegar
+      deployment: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Uruchom strażnika
+        run: gh workflow run straznik.yml
+      # Zawsze, żeby jedna czkawka nie zatrzymała zegara. Nowy przebieg odwołuje
+      # ten, więc „cancelled” na liście jest zwyczajne.
+      - name: Nakręć od nowa
+        if: always()
+        run: gh workflow run zegar.yml
