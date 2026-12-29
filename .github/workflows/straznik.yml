@@ -1,0 +1,32 @@
+name: Strażnik stron
+
+on:
+  schedule:
+    # Nie o pełnej godzinie: wtedy GitHub najczęściej opóźnia uruchomienia.
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  pull_request:
+    paths: ['straznik/**', '.github/workflows/straznik.yml']
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: straznik-${{ github.ref }}
+
+jobs:
+  sprawdz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - if: github.event_name == 'pull_request'
+        run: node --test straznik/straznik.test.mjs && node straznik/straznik.mjs --na-sucho
+      - if: github.event_name != 'pull_request'
+        run: node straznik/straznik.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
