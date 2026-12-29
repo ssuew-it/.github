@@ -5,3 +5,9 @@
 - [Zgłaszanie luk](SECURITY.md)
 
 GitHub używa szablonów PR i zgłoszeń z tego repozytorium we wszystkich projektach organizacji, które nie mają własnych.
+
+## Strażnik stron
+
+Co kwadrans [strażnik](straznik/straznik.mjs) sprawdza strony z [listy](straznik/strony.json). Gdy strona nie odpowie trzy razy z rzędu, zakłada zgłoszenie z etykietą `awaria`, a gdy wróci, sam je zamyka. Nową stronę dopisz do listy.
+
+GitHub wyłącza zaplanowane zadania po 60 dniach bez zmian w repozytorium. Włączysz je z powrotem w zakładce Actions.
