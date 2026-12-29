@@ -9,7 +9,8 @@ on:
     paths: ['straznik/**', '.github/workflows/straznik.yml']
 
 permissions:
-  contents: read
+  # Gałąź `pomiary` z czasami odpowiedzi.
+  contents: write
   issues: write
 
 concurrency:
